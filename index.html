@@ -9,279 +9,157 @@
   <meta property="og:description" content="主推欧易OKX，邀请码55394924，先注册再下载App。">
   <meta property="og:type" content="website">
   <style>
+    * { box-sizing: border-box; }
     body {
-      font-family: "微软雅黑", sans-serif;
-      background-color: #f2f2f2;
+      font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "微软雅黑", sans-serif;
+      background: linear-gradient(180deg, #f6f7fb 0%, #eef1f6 100%);
+      color: #1a1d21;
       text-align: center;
-      padding: 50px 20px;
+      padding: 0;
+      margin: 0;
+      line-height: 1.6;
     }
+    .wrap { max-width: 480px; margin: 0 auto; padding: 28px 16px 40px; }
+    header { margin: 8px 0 20px; }
+    h1 { font-size: 26px; line-height: 1.3; margin: 0 0 6px; letter-spacing: .5px; }
+    .subtitle { color: #666; font-size: 15px; margin: 0; }
 
-    h2 {
-      color: #333;
-      font-size: 24px;
+    /* 主推卡片 */
+    .featured {
+      background: #111;
+      color: #fff;
+      border-radius: 16px;
+      padding: 22px 20px 20px;
+      margin: 0 auto 20px;
+      text-align: left;
+      box-shadow: 0 10px 30px rgba(0,0,0,.18);
     }
-
-    .button-container {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 15px;
-      margin: 30px auto 0;
-      width: 100%;
-      max-width: 400px;
+    .featured .tag {
+      display: inline-block; background: #fff; color: #111;
+      font-size: 12px; font-weight: 700; border-radius: 999px; padding: 3px 10px; margin-bottom: 10px;
     }
-
-    .btn {
-      color: white;
-      padding: 14px 28px;
-      text-decoration: none;
-      font-size: 20px;
-      border: none;
-      border-radius: 6px;
-      cursor: pointer;
-      width: 100%;
-      max-width: 250px;
-      box-sizing: border-box;
-      display: block;
-      text-align: center;
-      transition: background-color 0.3s;
+    .featured h2 { color: #fff; font-size: 22px; margin: 0 0 6px; }
+    .featured p { font-size: 15px; color: #d5d5d5; margin: 6px 0; }
+    .featured p b { color: #fff; }
+    .code-box {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: rgba(255,255,255,.12); border: 1px dashed rgba(255,255,255,.45);
+      border-radius: 10px; padding: 10px 12px; margin: 14px 0 6px; font-size: 17px;
     }
+    .code-box strong { font-size: 20px; letter-spacing: 2px; }
+    .copy-btn {
+      background: #fff; color: #111; border: none; border-radius: 8px;
+      padding: 8px 14px; font-size: 14px; font-weight: 700; cursor: pointer; white-space: nowrap;
+    }
+    .copy-btn:hover { background: #e8e8e8; }
+    #copy-tip { color: #7ee2a8; min-height: 20px; font-size: 14px; margin: 4px 0 0; }
+    .steps { display: flex; gap: 8px; margin: 14px 0 4px; }
+    .step {
+      flex: 1; background: rgba(255,255,255,.08); border-radius: 10px;
+      padding: 10px 6px; font-size: 13px; color: #eee; text-align: center;
+    }
+    .step b { display: block; font-size: 16px; color: #fff; }
+    .step a { color: #fff; }
 
-    /* 各交易所风格按钮 */
     .btn-okx {
-      background-color: #000;
+      display: block; width: 100%; background: #fff; color: #111;
+      padding: 15px; border-radius: 12px; font-size: 19px; font-weight: 800;
+      text-decoration: none; text-align: center; margin-top: 14px;
+      box-shadow: 0 4px 14px rgba(0,0,0,.25);
     }
-    .btn-okx:hover {
-      background-color: #333;
-    }
+    .btn-okx:hover { background: #f0f0f0; }
 
-    .btn-binance {
-      background-color: #F3BA2F;
-      color: #000;
+    /* 其他交易所 */
+    .section-title { color: #888; font-size: 13px; letter-spacing: 2px; margin: 26px 0 10px; text-align: left; }
+    .exchange-list { display: flex; flex-direction: column; gap: 10px; }
+    .exchange {
+      display: flex; align-items: center; justify-content: space-between;
+      background: #fff; border-radius: 12px; padding: 14px 16px;
+      text-decoration: none; color: #1a1d21; font-size: 17px; font-weight: 600;
+      box-shadow: 0 2px 8px rgba(0,0,0,.06); text-align: left;
     }
-    .btn-binance:hover {
-      background-color: #d9a912;
-    }
+    .exchange:hover { box-shadow: 0 4px 14px rgba(0,0,0,.1); }
+    .exchange .dot { width: 10px; height: 10px; border-radius: 50%; margin-right: 10px; flex: none; }
+    .exchange .name { display: flex; align-items: center; }
+    .exchange .arrow { color: #bbb; font-weight: 400; }
+    .dot-binance { background: #F3BA2F; }
+    .dot-bitget { background: #18b8c8; }
+    .dot-bybit { background: #f7a600; }
+    .dot-gate { background: #f03a3e; }
+    .dot-biya { background: #111; }
 
-    .btn-bitget {
-      background-color: #18b8c8;
+    /* 工具链接 */
+    .tools { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+    .tool {
+      background: #fff; border-radius: 12px; padding: 13px 10px;
+      text-decoration: none; color: #1a1d21; font-size: 15px; font-weight: 600;
+      box-shadow: 0 2px 8px rgba(0,0,0,.06);
     }
-    .btn-bitget:hover {
-      background-color: #0fa1ae;
-    }
+    .tool:hover { box-shadow: 0 4px 14px rgba(0,0,0,.1); }
+    .tool small { display: block; color: #888; font-size: 12px; font-weight: 400; margin-top: 2px; }
 
-    .btn-bybit {
-      background-color: #666;
-      color: #fff;
-    }
-    .btn-bybit:hover {
-      background-color: #444;
-    }
-
-    .btn-gate {
-      background-color: #f03a3e;
-    }
-    .btn-gate:hover {
-      background-color: #d52a2f;
-    }
-
-    .btn-biya {
-      background-color: #000; /* 改为黑色 */
-    }
-    .btn-biya:hover {
-      background-color: #333; /* 悬停更深 */
-    }
-
-    .btn-airdrop {
-      background-color: #7e57c2;
-    }
-    .btn-airdrop:hover {
-      background-color: #5e35b1;
-    }
-
-    .btn-tutorial {
-      background-color: #2196F3;
-    }
-    .btn-tutorial:hover {
-      background-color: #0b7dda;
-    }
-
-    .btn-faq {
-      background-color: #17a2b8;
-    }
-    .btn-faq:hover {
-      background-color: #138496;
-    }
-
-    .btn-ad {
-      background-color: #6c757d;
-    }
-    .btn-ad:hover {
-      background-color: #5a6268;
-    }
-
-    .featured { background:#fff; border:2px solid #000; border-radius:8px; padding:18px; margin:0 auto 20px; max-width:400px; text-align:center; }
-    .featured h2 { margin:0 0 8px; }
-    .featured p { font-size:16px; line-height:1.6; color:#333; margin:8px 0; }
-    .code-box { background:#f2f2f2; border-radius:6px; padding:10px; font-size:18px; margin:12px 0; }
-    .copy-btn { background:#2196F3; color:#fff; border:none; border-radius:5px; padding:6px 12px; font-size:15px; cursor:pointer; margin-left:8px; }
-    .copy-btn:hover { background:#0b7dda; }
-    .section-title { color:#666; font-size:16px; margin:20px 0 0; }
-    .risk { max-width:400px; margin:24px auto 0; font-size:13px; line-height:1.6; color:#777; text-align:left; }
-
-    /* 广告位轮播样式 */
     .ad-slot {
-      width: 100%;
-      max-width: 250px;
-      margin: 20px auto 0;
-      border-radius: 6px;
-      overflow: hidden;
-      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-      background-color: #fff;
-      padding: 10px;
-      text-align: center;
-      position: relative;
+      width: 100%; margin: 20px auto 0; border-radius: 12px; overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,.08); background: #fff; padding: 10px; text-align: center;
     }
+    .ad-slider { width: 100%; height: 150px; overflow: hidden; position: relative; }
+    .ad-slide { width: 100%; height: 100%; display: none; position: absolute; top: 0; left: 0; }
+    .ad-slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .ad-slide.active { display: block; }
 
-    .ad-slider {
-      width: 100%;
-      height: 150px;
-      overflow: hidden;
-      position: relative;
-    }
+    .risk { max-width: 480px; margin: 22px auto 0; font-size: 12px; line-height: 1.6; color: #999; text-align: left; }
 
-    .ad-slide {
-      width: 100%;
-      height: 100%;
-      display: none;
-      position: absolute;
-      top: 0;
-      left: 0;
-    }
-
-    .ad-slide img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .ad-slide.active {
-      display: block;
-    }
-
-    /* 微信提示层样式 */
     #weixin-tip {
-      display: none;
-      position: fixed;
-      z-index: 9999;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: rgba(0,0,0,0.8);
-      text-align: center;
-      color: #fff;
+      display: none; position: fixed; z-index: 9999; top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,.8); text-align: center; color: #fff;
     }
-    #weixin-tip img {
-      width: 80%;
-      max-width: 400px;
-      margin-top: 80px;
-    }
-    #weixin-tip p {
-      margin-top: 20px;
-      font-size: 18px;
-      padding: 0 20px;
-      line-height: 1.5;
-    }
-
-    /* 响应式设计 */
-    @media (max-width: 768px) {
-      body {
-        padding: 30px 10px;
-      }
-      h2 {
-        font-size: 20px;
-      }
-      .button-container {
-        max-width: 100%;
-        gap: 10px;
-      }
-      .btn {
-        padding: 10px 18px;
-        font-size: 20px;
-        max-width: 100%;
-      }
-      .ad-slot {
-        max-width: 100%;
-        padding: 8px;
-      }
-      .ad-slider {
-        height: 120px;
-      }
-      .ad-slot a {
-        font-size: 14px;
-      }
-      #weixin-tip img {
-        width: 90%;
-        margin-top: 50px;
-      }
-      #weixin-tip p {
-        font-size: 16px;
-        padding: 0 10px;
-      }
-    }
+    #weixin-tip img { width: 80%; max-width: 400px; margin-top: 80px; }
+    #weixin-tip p { margin-top: 20px; font-size: 18px; padding: 0 20px; line-height: 1.5; }
 
     @media (max-width: 480px) {
-      body {
-        padding: 20px 5px;
-      }
-      h2 {
-        font-size: 18px;
-      }
-      .btn {
-        padding: 8px 15px;
-        font-size: 18px;
-      }
-      .ad-slot {
-        padding: 5px;
-      }
-      .ad-slider {
-        height: 100px;
-      }
-      .ad-slot a {
-        font-size: 12px;
-      }
-      #weixin-tip img {
-        margin-top: 30px;
-      }
-      #weixin-tip p {
-        font-size: 14px;
-      }
+      .wrap { padding: 20px 12px 32px; }
+      h1 { font-size: 23px; }
+      .ad-slider { height: 120px; }
     }
   </style>
 </head>
 <body>
-  <h2>全球各大交易所注册链接如下</h2>
-  <div class="featured">
-    <h2>主推：欧易OKX</h2>
-    <p>先点注册链接开户，再下载App。注册时自动带邀请码，App里直接注册就绑不上了。</p>
-    <div class="code-box">邀请码：<strong id="invite-code">55394924</strong><button class="copy-btn" type="button" onclick="copyCode()">复制邀请码</button></div>
-    <p id="copy-tip" style="color:#2196F3;min-height:20px;"></p>
-    <p>三步：1. 点下面欧易按钮注册 &nbsp;2. 核对邀请码 &nbsp;3. 去<a href="tutorial.html">教程</a>按你的系统装App</p>
-  </div>
-  <div class="button-container">
-    <a class="btn btn-okx" href="https://www.ouxyi.link/ul/6CngT5?channelId=55394924">欧易OKX交易所</a>
+  <div class="wrap">
+    <header>
+      <h1>交易所注册链接</h1>
+      <p class="subtitle">先注册，再下载 App —— App 里直接注册就绑不上邀请了</p>
+    </header>
+
+    <div class="featured">
+      <span class="tag">主推</span>
+      <h2>欧易 OKX</h2>
+      <p>点注册链接开户，注册时自动带邀请码，<b>不用手动填</b>。</p>
+      <div class="code-box">邀请码：<strong id="invite-code">55394924</strong><button class="copy-btn" type="button" onclick="copyCode()">复制邀请码</button></div>
+      <p id="copy-tip"></p>
+      <div class="steps">
+        <div class="step"><b>1</b>点下方注册</div>
+        <div class="step"><b>2</b>核对邀请码</div>
+        <div class="step"><b>3</b>去<a href="tutorial.html">教程</a>装 App</div>
+      </div>
+      <a class="btn-okx" href="https://www.ouxyi.link/ul/6CngT5?channelId=55394924">去欧易注册 &gt;</a>
+    </div>
+
     <p class="section-title">其他交易所</p>
-    <a class="btn btn-binance" href="https://accounts.maxweb.cc/zh-CN/register?ref=143840091">币安Binance交易所</a>
-    <a class="btn btn-bitget" href="https://www.niftah.cn/zh-CN/referral/register?clacCode=F1G9U5KN&from=%2Fzh-CN%2Fevents%2Freferral-all-program&source=events&utmSource=PremierInviter">Bitget交易所</a>
-    <a class="btn btn-bybit" href="https://www.bybitglobal.com/invite?ref=DRXRE5">Bybit交易所</a>
-    <a class="btn btn-gate" href="https://www.gateweb.store/signup/BAVDVVpa?ref_type=103">芝麻Gate交易所</a>
-    <a class="btn btn-biya" href="https://biyapay.com/re/34153828">BiyaPay交易所</a>
-    <a class="btn btn-airdrop" href="https://t.me/+7M2YwE-mq08xNDJl">优质空投研究所</a>
-    <a class="btn btn-tutorial" href="tutorial.html">教程</a>
-    <a class="btn btn-faq" href="faq.html">疑难解答</a>
-    <a class="btn btn-ad" href="ad.html">1美金广告位</a>
+    <div class="exchange-list">
+      <a class="exchange" href="https://accounts.maxweb.cc/zh-CN/register?ref=143840091"><span class="name"><span class="dot dot-binance"></span>币安 Binance</span><span class="arrow">&gt;</span></a>
+      <a class="exchange" href="https://www.niftah.cn/zh-CN/referral/register?clacCode=F1G9U5KN&from=%2Fzh-CN%2Fevents%2Freferral-all-program&source=events&utmSource=PremierInviter"><span class="name"><span class="dot dot-bitget"></span>Bitget</span><span class="arrow">&gt;</span></a>
+      <a class="exchange" href="https://www.bybitglobal.com/invite?ref=DRXRE5"><span class="name"><span class="dot dot-bybit"></span>Bybit</span><span class="arrow">&gt;</span></a>
+      <a class="exchange" href="https://www.gateweb.store/signup/BAVDVVpa?ref_type=103"><span class="name"><span class="dot dot-gate"></span>芝麻 Gate</span><span class="arrow">&gt;</span></a>
+      <a class="exchange" href="https://biyapay.com/re/34153828"><span class="name"><span class="dot dot-biya"></span>BiyaPay</span><span class="arrow">&gt;</span></a>
+    </div>
+
+    <p class="section-title">教程与工具</p>
+    <div class="tools">
+      <a class="tool" href="tutorial.html">教程<small>鸿蒙 / iOS / 安卓装 App</small></a>
+      <a class="tool" href="faq.html">疑难解答<small>注册常见问题</small></a>
+      <a class="tool" href="https://t.me/+7M2YwE-mq08xNDJl">优质空投研究所<small>Telegram 频道</small></a>
+      <a class="tool" href="ad.html">1美金广告位<small>站内推广</small></a>
+    </div>
 
     <div class="ad-slot">
       <div class="ad-slider">
@@ -292,9 +170,9 @@
         </div>
       </div>
     </div>
-  </div>
 
-  <div class="risk">风险提示：数字资产及合约交易风险很大，杠杆可能导致爆仓亏损，不承诺任何收益，仅适合已经了解风险的人。</div>
+    <div class="risk">风险提示：数字资产及合约交易风险很大，杠杆可能导致爆仓亏损，不承诺任何收益，仅适合已经了解风险的人。</div>
+  </div>
 
   <div id="weixin-tip">
     <img src="images/pop-up.png" alt="在浏览器中打开指引" />
