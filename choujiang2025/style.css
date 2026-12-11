@@ -123,7 +123,7 @@ dialog button,.file { padding:7px 11px; border:1px solid #deb9a1; background:#ff
 .toast { position:fixed; left:50%; bottom:12%; transform:translateX(-50%); z-index:5; width:max-content; max-width:92vw; background:#470612f5; color:white; padding:12px 18px; border:1px solid #ffd798a1; border-radius:12px; text-align:center; }
 @media (max-aspect-ratio: 1/1) {
   body { background:linear-gradient(#e6250c,#c20d0d); }
-  main { height:auto; min-height:100svh; display:flex; flex-direction:column; overflow:visible; }
+  main { height:auto; min-height:100svh; display:flex; flex-direction:column; overflow-x:clip; }
   .stage { height:clamp(335px,55svh,710px); flex:none; grid-template-rows:11vw 1fr 17vw; }
   .stage>* { width:109%; margin-left:-4.5%; }
   #event:not(.sr) { left:16%; width:67%; font-size:6vw; }
