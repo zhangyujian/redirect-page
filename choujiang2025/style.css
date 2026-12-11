@@ -18,7 +18,7 @@ a { text-decoration:none; color:inherit; }
 button { background:transparent; border:0; padding:0; }
 button:disabled { cursor:default; }
 :focus-visible { outline:3px solid #fff; outline-offset:2px; }
-.sr,.file input { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+.sr,.file input { position:absolute; top:0; left:0; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
 main {
   width:100%; height:100vh; height:100dvh; overflow:hidden;
   display:grid; grid-template-columns:398fr 1522fr; grid-template-rows:100%;
@@ -50,11 +50,12 @@ aside { grid-area:1/1; background-image:url("img/roll.jpg"); }
 }
 #summary { font-size:clamp(14px,min(1.6vw,2.6vh),34px); color:#fff0c9; }
 .controls { display:grid; grid-template-columns:200fr 297fr 519fr 297fr 209fr; }
-.edge { background-image:url("img/left.jpg"); }
-.picker { background-image:url("img/prizes.jpg"); }
-.start { background-image:url("img/start.jpg"); }
-.extra { background-image:url("img/extra.jpg"); }
-.end { background-image:url("img/right.jpg"); }
+.controls>div::before { content:""; position:absolute; inset:0; background-size:100% 100%; background-repeat:no-repeat; pointer-events:none; }
+.edge::before { background-image:url("img/left.jpg"); }
+.picker::before { background-image:url("img/prizes.jpg"); }
+.start::before { background-image:url("img/start.jpg"); }
+.extra::before { background-image:url("img/extra.jpg"); }
+.end::before { background-image:url("img/right.jpg"); }
 .controls button { position:absolute; inset:21% 3% 42%; border-radius:999px; }
 .controls #draw { inset:14% 3% 32%; }
 .controls #clear { inset:77% 2% 0 47%; border-radius:3px; }
@@ -123,8 +124,8 @@ dialog button,.file { padding:7px 11px; border:1px solid #deb9a1; background:#ff
 @media (max-aspect-ratio: 1/1) {
   body { background:linear-gradient(#e6250c,#c20d0d); }
   main { height:auto; min-height:100svh; display:flex; flex-direction:column; overflow:visible; }
-  .stage { height:clamp(335px,57svh,710px); flex:none; grid-template-rows:13vw 1fr 15vw; }
-  header { background-size:130% 100%; background-position:center; }
+  .stage { height:clamp(335px,55svh,710px); flex:none; grid-template-rows:11vw 1fr 17vw; }
+  .stage>* { width:109%; margin-left:-4.5%; }
   #event:not(.sr) { left:16%; width:67%; font-size:6vw; }
   #event.long { font-size:3.8vw; }
   #scene { inset:8% 10% 2%; gap:8px; }
@@ -133,11 +134,12 @@ dialog button,.file { padding:7px 11px; border:1px solid #deb9a1; background:#ff
   #prizeTitle { font-size:clamp(23px,6vw,44px); }
   .controls button,.controls #draw { inset:4% 0 15%; }
   .controls #draw span:not(.sr) { inset:25% 19% 37%; font-size:3.1vw; }
-  .controls .end { background:#ce1a0c url("img/right.jpg") top left / 100% 83% no-repeat; }
-  .controls #clear { inset:60% 0 auto auto; width:28vw; height:40px; font-size:13px; text-align:right; padding-right:8px; background:linear-gradient(90deg,transparent 0%,#cd170c 19%); }
+  .controls .end::before { clip-path:inset(0 0 16% 0); }
+  .controls #clear { inset:66% 4.5vw auto auto; width:28vw; height:40px; font-size:13px; text-align:right; padding-right:8px; background:linear-gradient(90deg,transparent 0%,#cd170c 19%); }
   #clear span { position:static; width:auto; height:auto; clip-path:none; }
-  aside { flex:1; min-height:320px; margin:22px auto 12px; width:min(94%,460px); background-size:100% 100%; }
-  #history { inset:15% 9% 7%; }
+  aside { flex:1; min-height:320px; margin:22px auto 12px; width:min(94%,460px); background:none;
+    border-image:url("img/roll.jpg") 146 35 55 35 fill / min(23vw,110px) min(8vw,40px) min(9vw,44px) min(8vw,40px) stretch; }
+  #history { inset:min(23vw,110px) 9% min(9vw,44px); }
   .round { padding:7px; }
   .round p { font-size:18px; }
 }
