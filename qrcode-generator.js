@@ -4,19 +4,23 @@
   const input = document.getElementById("qr-value");
   const clear = document.getElementById("qr-clear");
   const colors = document.querySelector(".qr-colors");
+  const dimensions = document.getElementById("qr-size");
   const image = document.getElementById("qr-image");
   const status = document.getElementById("qr-status");
   const png = document.getElementById("qr-png");
   const svg = document.getElementById("qr-svg");
+  const copy = document.getElementById("qr-copy");
+  const toast = document.getElementById("qr-toast");
   const canvas = document.createElement("canvas");
-  const size = 1024;
-  canvas.width = canvas.height = size;
   const ctx = canvas.getContext("2d");
   let vector = "";
+  let toastTimer;
 
   // Share the same geometry between both formats. Leave at least four white
   // modules on each side and keep every edge on a whole PNG pixel.
   function draw(qr, color) {
+    const size = Number(dimensions.value);
+    if (canvas.width !== size) canvas.width = canvas.height = size;
     const unit = Math.floor(size / (qr.size + 8));
     const offset = Math.floor((size - qr.size * unit) / 2);
     ctx.fillStyle = "#fff";
@@ -49,7 +53,7 @@
     image.hidden = true;
     image.removeAttribute("src");
     vector = "";
-    png.disabled = svg.disabled = true;
+    png.disabled = svg.disabled = copy.disabled = true;
     status.textContent = message;
     status.classList.toggle("error", invalid);
     input.setAttribute("aria-invalid", String(invalid));
@@ -57,6 +61,7 @@
 
   function generate() {
     const value = input.value;
+    toast.classList.remove("show");
     clear.disabled = !value;
     const tooLong = "内容过长，请缩短后再试";
     // Version 40 at level M can hold at most 5596 digits. The encoder checks
@@ -69,13 +74,13 @@
       // ECI 26 explicitly identifies UTF-8 for Chinese text and emoji.
       if (/[^\x00-\x7f]/.test(value)) segments.unshift(QrSegment.makeEci(26));
       const qr = QrCode.encodeSegments(segments, QrCode.Ecc.MEDIUM);
-      const color = colors.querySelector(":checked").style.getPropertyValue("--ink").trim();
+      const color = colors.querySelector(":checked").closest("label").style.getPropertyValue("--ink").trim();
       draw(qr, color);
       status.textContent = "";
       status.classList.remove("error");
       input.setAttribute("aria-invalid", "false");
       image.hidden = false;
-      png.disabled = svg.disabled = false;
+      png.disabled = svg.disabled = copy.disabled = false;
     } catch (error) {
       if (error.message === "Data too long") return showMessage(tooLong, true);
       showMessage("生成失败，请刷新页面后重试", true);
@@ -95,6 +100,23 @@
     download(url, "qrcode.svg");
     setTimeout(() => URL.revokeObjectURL(url), 30000);
   });
+  copy.addEventListener("click", async () => {
+    try {
+      if (!navigator.clipboard || !window.ClipboardItem) throw new Error("Clipboard unavailable");
+      const pngData = new Promise((resolve, reject) => {
+        canvas.toBlob(blob => blob ? resolve(blob) : reject(), "image/png");
+      });
+      await navigator.clipboard.write([new ClipboardItem({ "image/png": pngData })]);
+      toast.textContent = "二维码图片已复制";
+      toast.classList.remove("error");
+    } catch {
+      toast.textContent = "无法复制图片，请下载 PNG";
+      toast.classList.add("error");
+    }
+    clearTimeout(toastTimer);
+    toast.classList.add("show");
+    toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+  });
   clear.addEventListener("click", () => {
     input.value = "";
     generate();
@@ -105,5 +127,6 @@
   }, { once: true });
   input.addEventListener("input", generate);
   colors.addEventListener("change", generate);
+  dimensions.addEventListener("change", generate);
   generate();
 })();
